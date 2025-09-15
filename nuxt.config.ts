@@ -5,6 +5,12 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   srcDir: "src",
+  routeRules: {
+    // "/": { isr: true },
+    "/admin/*": { ssr: false },
+    "/about": { prerender: true },
+    "/test-ssr": { ssr: true },
+  },
   css: ["~/assets/css/tailwind.css"],
   vite: {
     plugins: [tailwindcss()],
